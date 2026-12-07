@@ -1,10 +1,23 @@
+"""
+Perform joint Bayesian inference of the instrumental, astrophysical
+and cosmological stochastic components of LISA data using the Eryn
+MCMC sampler with parallel tempering. Unlike inferyn.py, this script
+simultaneously reconstructs all eleven parameters describing the
+instrumental noise, the unresolved Galactic binary signal and the
+log-normal cosmological spectrum. The reference and realistic data
+sets are analyzed using the same realization of the instrumental
+and cosmological components to isolate the bias induced by changes
+in source resolvability. The script supports logarithmic frequency
+subsampling and stores the simulated data and posterior chains in
+NumPy or HDF5 format.
+"""
 from numpy import log, log10
 import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 from glob import glob
 from GW_templates import *
-from helper import *
+from utilities import *
 import ldc.io.hdf5 as h5io
 from ldc.lisa.noise import get_noise_model
 import gc
@@ -253,7 +266,7 @@ if __name__=="__main__":
 
     # get index
     import argparse
-    parser = argparse.ArgumentParser(description="Run gwg.icloop filtering on a (set of) .h5 files.")
+    parser = argparse.ArgumentParser(description="Run inference on a (set of) .h5 files.")
     parser.add_argument("--idx", required=False, default=None, type=int, help="SGWB list index (1-counting, defaults to None)")
     args = parser.parse_args()
     idx = args.idx

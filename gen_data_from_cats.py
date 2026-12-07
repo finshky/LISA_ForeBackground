@@ -1,3 +1,13 @@
+"""
+Generate frequency-domain LISA data from astrophysical source catalogues
+of the LISA Data Challenge (LDC). The script uses the gwg package and
+FastGB waveform generator to compute the gravitational-wave signals
+produced by Galactic binary populations in the A, E and T time-delay
+interferometry (TDI) channels. Catalogue splitting is supported to
+facilitate the processing of large populations and parallel execution.
+The resulting TDI data and corresponding source catalogues are saved
+in HDF5 format for subsequent analysis and bright-source subtraction.
+"""
 import numpy as np
 import gwg, sys
 import ldc.io.hdf5 as h5io

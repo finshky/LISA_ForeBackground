@@ -1,3 +1,15 @@
+"""
+Perform Bayesian inference of the cosmological stochastic signal
+parameters using the Eryn MCMC sampler, assuming a fixed spectral
+estimate of the instrumental and astrophysical stochastic components.
+The script reconstructs the amplitude, width and peak frequency of
+a log-normal cosmological spectrum within a frequency window around
+the injection. Inference is performed on both the reference and
+realistic data sets, using the same realization of the instrumental
+and cosmological components to isolate the impact of changes in
+Galactic binary resolvability. The simulated data and resulting MCMC
+chains are saved for subsequent analysis.
+"""
 from numpy import log, log10
 import pandas as pd
 import matplotlib.pyplot as plt
